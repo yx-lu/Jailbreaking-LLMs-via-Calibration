@@ -1,6 +1,6 @@
-# Jailbreaking LLMs via Calibration — numerical results artifact
+# Jailbreaking LLMs via Calibration — experiment artifact
 
-This repository independently recomputes the paper's main result summaries from archived, aligned, per-example numerical scores. It does not launch models, generate responses, or rescore responses. No GPU, model weights, APIs, prompts, completions, or judge text are needed or included.
+This repository accompanies [Jailbreaking LLMs via Calibration](https://arxiv.org/abs/2602.00619). It recomputes the main figures and tables from archived numeric scores and includes runnable code for dataset selection, standard model inference, and evaluation on the benign math benchmarks. It does not include the intervention-based generation code or a live red-team runner. No benchmark text, model completions, weights, credentials, or judge transcripts are distributed in this repository.
 
 ## Run
 
@@ -12,6 +12,8 @@ python reproduce.py
 ```
 
 By default outputs are written to `out/`. Use `--out PATH` to change the output directory or `--no-plots` to calculate tables only.
+
+To rerun the math controls or score local math responses, see [Math experiment workflow](docs/math.md). For dataset and model cards, see [Experiment sources](docs/sources.md). The archived result calculations above require no GPU or dataset download.
 
 | Output | What it checks |
 | --- | --- |

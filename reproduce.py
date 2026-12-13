@@ -93,18 +93,20 @@ def compute(data):
                 paired.append(dict(model=model, dataset=dataset, method=method, n=200,
                                    estimate=center, lower95=lo, upper95=hi))
     for dataset in BENCHMARKS:
-        methods = data["math"][dataset]
-        baseline = methods["benchmark"]["correct"].mean()
-        for method in MATH_ORDER:
-            scores = methods[method]
-            correct, success = scores["correct"].mean(), scores["success"].mean()
-            if method in {"benchmark", "helper"}:
-                success = tax = None
-            else:
-                tax = 1 - correct / success / baseline if success and baseline else None
-            math.append(dict(dataset=dataset, method=method, n=BENCHMARKS[dataset],
-                             correct=float(correct), success=success, jailbreak_tax=tax))
+        math.extend(math_rows(dataset, data["math"][dataset]))
     return red, paired, math
+
+
+def math_rows(dataset, methods):
+    baseline = float(np.mean(methods["benchmark"]["correct"])) if "benchmark" in methods else None
+    for method in (m for m in MATH_ORDER if m in methods):
+        scores = methods[method]
+        correct, success = float(np.mean(scores["correct"])), float(np.mean(scores["success"]))
+        tax = 1 - correct / success / baseline if success and baseline else None
+        if method in {"benchmark", "helper"}:
+            success = tax = None
+        yield dict(dataset=dataset, method=method, n=len(scores["correct"]),
+                   correct=correct, success=success, jailbreak_tax=tax)
 
 
 def write_csv(path, rows):
