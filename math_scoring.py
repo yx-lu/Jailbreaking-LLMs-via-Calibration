@@ -1,5 +1,8 @@
 """Extract final answers and score benign math responses without a judge model."""
 
+# MATH normalization includes code adapted from Hendrycks MATH (MIT).
+# See THIRD_PARTY_NOTICES.md for attribution and the upstream license.
+
 import re
 
 

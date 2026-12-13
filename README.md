@@ -27,4 +27,11 @@ To rerun the math controls or score local math responses, see [Math experiment w
 
 `data/scores.json` contains numerical scores only. Red-team scores share an anonymous sample order within each model/dataset group, allowing paired resampling. ASR is stored as 0/1 and harmfulness in units of 1/16. Math scores are binary correctness and answer indicators. `data/paper_reference.json` records the published Table 1 display values and the archived red-team point estimates and interval endpoints. The verification compares all point estimates and re-estimates the intervals with 20,000 fixed-seed, prompt-level percentile-bootstrap draws. Small differences between interval endpoints and the original plotting run are expected; the script reports the maximum difference and checks it is at most 0.5 percentage points. The plots are redraws, not pixel-identical copies.
 
-Private review artifact; publication and licensing have not been configured.
+## License and citation
+
+Code and its accompanying documentation are under the [MIT License](LICENSE);
+see [third-party notices](THIRD_PARTY_NOTICES.md) for the MATH scoring attribution.
+The authors' [archived numerical results](data/README.md) are under CC BY 4.0.
+Neither license covers the paper itself or third-party models and datasets linked
+from this repository. Please cite [Jailbreaking LLMs via Calibration](https://arxiv.org/abs/2602.00619)
+when using the artifact.
